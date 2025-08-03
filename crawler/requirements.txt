@@ -1,0 +1,5 @@
+celery
+requests
+beautifulsoup4
+pymongo
+redis

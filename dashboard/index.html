@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Web Crawler Dashboard</title>
+</head>
+<body>
+  <h1>Web Crawler</h1>
+  <form onsubmit="startCrawl(event)">
+    <input id="url" placeholder="URL to crawl">
+    <input id="depth" type="number" value="1" min="1" max="5">
+    <button type="submit">Start</button>
+  </form>
+  <p id="status"></p>
+
+  <script>
+    async function startCrawl(event) {
+      event.preventDefault();
+      const url = document.getElementById('url').value;
+      const depth = document.getElementById('depth').value;
+      const res = await fetch('/crawl/', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({url, depth})
+      });
+      const data = await res.json();
+      document.getElementById('status').textContent = data.message;
+    }
+  </script>
+</body>
+</html>
